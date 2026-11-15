@@ -22,3 +22,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Sanity
+public/images/cms
+studio/.sanity
+studio/dist

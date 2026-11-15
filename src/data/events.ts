@@ -1,4 +1,5 @@
 import type { Language } from './index'
+import cms from './cms.json'
 
 type Localized = Record<Language, string>
 
@@ -23,7 +24,7 @@ export type EventItem = {
 // Чтобы добавить объявление — допишите объект в массив и положите афишу
 // в public/images/events/. Просроченные объявления скрываются сами;
 // если не осталось ни одного — исчезает вся секция.
-export const events: EventItem[] = [
+const localEvents: EventItem[] = [
   {
     id: 'jubilee-30',
     image: 'images/events/jubilee-30.jpg',
@@ -52,6 +53,11 @@ export const events: EventItem[] = [
     },
   },
 ]
+
+// Если при сборке удалось получить данные из Sanity — берём их (даже пустой
+// список: тогда секция просто не показывается). Иначе — встроенные выше.
+export const events: EventItem[] =
+  cms.source === 'sanity' ? ((cms as { events?: EventItem[] }).events ?? []) : localEvents
 
 export function getActiveEvents(now: Date): EventItem[] {
   return events.filter((event) => new Date(event.expires).getTime() >= now.getTime())

@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import "./ChoirGallery.css";
+import cms from "../../data/cms.json";
 
-const images = [
+const localImages = [
   `${import.meta.env.BASE_URL}images/gallery/gallery1.jpg`,
   `${import.meta.env.BASE_URL}images/gallery/gallery2.jpg`,
   `${import.meta.env.BASE_URL}images/gallery/gallery3.jpg`,
@@ -13,6 +14,14 @@ const images = [
   `${import.meta.env.BASE_URL}images/gallery/gallery9.jpg`,
   `${import.meta.env.BASE_URL}images/gallery/gallery10.jpg`,
 ];
+
+// Фото из Sanity (если они есть), иначе — встроенные в сайт.
+const cmsGallery =
+  cms.source === "sanity" ? ((cms as { gallery?: string[] }).gallery ?? []) : [];
+const images =
+  cmsGallery.length > 0
+    ? cmsGallery.map((path) => `${import.meta.env.BASE_URL}${path}`)
+    : localImages;
 
 type ChoirGalleryProps = {
   title: string;

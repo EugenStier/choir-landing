@@ -5,6 +5,9 @@ on:
     branches:
       - main
   workflow_dispatch:
+  # Запускается вебхуком Sanity, когда в админке опубликовали изменения
+  repository_dispatch:
+    types: [sanity-content-changed]
 
 permissions:
   contents: read
@@ -36,6 +39,12 @@ jobs:
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
+
+      - name: Fetch content from Sanity
+        run: node scripts/fetch-content.mjs
+        env:
+          CONTENT_STRICT: '1'
+          SANITY_READ_TOKEN: ${{ secrets.SANITY_READ_TOKEN }}
 
       - name: Lint
         run: pnpm lint
