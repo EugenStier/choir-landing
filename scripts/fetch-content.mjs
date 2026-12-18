@@ -83,8 +83,10 @@ async function main() {
   }
 
   const outGallery = []
+  const seenAssets = new Set() // одинаковые фото (один и тот же файл в Sanity) показываем один раз
   for (const p of photos) {
-    if (!p.img) continue
+    if (!p.img || seenAssets.has(p.img._id)) continue
+    seenAssets.add(p.img._id)
     outGallery.push(await download(`${p.img.url}?w=1800&q=82&fm=jpg`, `${p.img._id}.jpg`))
   }
 

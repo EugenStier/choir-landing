@@ -1,0 +1,67 @@
+.seasonal-corner {
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  z-index: 5;
+  width: clamp(130px, 20vw, 270px);
+  height: auto;
+  opacity: 0.8;
+  /* Только украшение: не перехватывает клики и не мешает тексту */
+  pointer-events: none;
+  user-select: none;
+}
+
+@media (max-width: 600px) {
+  .seasonal-corner {
+    opacity: 0.65;
+  }
+}
+
+@media print {
+  .seasonal-corner {
+    display: none;
+  }
+}
+
+.seasonal-corner .twinkle {
+  animation: seasonal-twinkle 2.8s ease-in-out infinite;
+}
+.seasonal-corner .twinkle:nth-child(2n) { animation-delay: 0.7s; }
+.seasonal-corner .twinkle:nth-child(3n) { animation-delay: 1.4s; }
+.seasonal-corner .sway {
+  transform-origin: 0 0;
+  animation: seasonal-sway 6s ease-in-out infinite;
+}
+
+@keyframes seasonal-twinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+@keyframes seasonal-sway {
+  0%, 100% { transform: rotate(-1.5deg); }
+  50% { transform: rotate(1.5deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seasonal-corner .twinkle,
+  .seasonal-corner .sway {
+    animation: none;
+  }
+}
+
+/* Гирлянда: правый верх, свисает из-под шапки, до 30% ширины экрана */
+.seasonal-corner--garland {
+  top: 82px;
+  right: 0;
+  bottom: auto;
+  left: auto;
+  width: clamp(190px, 30vw, 560px);
+  opacity: 0.92;
+}
+
+@media (max-width: 900px) {
+  .seasonal-corner--garland {
+    top: 70px;
+  }
+}

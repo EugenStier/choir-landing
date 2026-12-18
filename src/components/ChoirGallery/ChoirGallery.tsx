@@ -12,7 +12,6 @@ const localImages = [
   `${import.meta.env.BASE_URL}images/gallery/gallery7.jpg`,
   `${import.meta.env.BASE_URL}images/gallery/gallery8.jpg`,
   `${import.meta.env.BASE_URL}images/gallery/gallery9.jpg`,
-  `${import.meta.env.BASE_URL}images/gallery/gallery10.jpg`,
 ];
 
 // Фото из Sanity (если они есть), иначе — встроенные в сайт.

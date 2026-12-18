@@ -54,7 +54,7 @@ tx.createOrReplace({
 })
 console.log('афиша: загружена')
 
-for (let i = 1; i <= 10; i++) {
+for (let i = 1; i <= 9; i++) {
   tx.createOrReplace({
     _id: `gallery-photo-${i}`,
     _type: 'galleryPhoto',

@@ -7,6 +7,7 @@ import { ChoirGallery } from './components/ChoirGallery/ChoirGallery'
 import { Youtube } from './components/Youtube/Youtube'
 import { Contacts } from './components/Contacts/Contacts'
 import { Footer } from './components/Footer/Footer'
+import { SeasonalCorner } from './components/SeasonalCorner/SeasonalCorner'
 import { Impressum } from './components/Impressum/Impressum'
 import { Privacy } from './components/Privacy/Privacy'
 import { Events } from './components/Events/Events'
@@ -106,6 +107,8 @@ function App() {
         {page === 'impressum' && <Impressum title={t.impressum.title} />}
         {page === 'privacy' && <Privacy title={t.privacy.title} />}
       </main>
+
+      <SeasonalCorner />
 
       <Footer impressum={t.impressum.title} privacy={t.privacy.title} />
     </>
